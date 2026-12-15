@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>TatuStore — Loja Independente de Jogos & Projetos</title>
+  <meta name="description" content="Plataforma gratuita, sem anúncios e segura para publicar, descobrir, jogar e baixar jogos e projetos independentes." />
+  <meta name="theme-color" content="#0d0b14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- TELA DE ACESSO OBRIGATÓRIO (SOMENTE USUÁRIOS CADASTRADOS) -->
+  <div id="auth-gate" class="auth-gate hidden" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="auth-card">
+      <div class="brand-lockup center">
+        <div class="mascot-badge" id="auth-mascot"></div>
+        <div>
+          <span class="brand-name">Tatu<span class="accent-lime">Store</span></span>
+          <p class="brand-tagline">Comunidade Indie Brasileira • 100% Gratuita</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Entrar</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Criar Conta</button>
+        <button type="button" class="auth-tab" data-auth-tab="recover">Recuperar Senha</button>
+      </div>
+
+      <!-- FORM LOGIN -->
+      <form id="form-login" class="auth-form">
+        <h2 id="auth-title" class="sr-only">Entrar na TatuStore</h2>
+        <label class="field">
+          <span>Nome de usuário ou e-mail</span>
+          <input type="text" id="login-identifier" required autocomplete="username" placeholder="ex: dev_tatu" />
+        </label>
+        <label class="field">
+          <span>Senha</span>
+          <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Entrar na Plataforma</button>
+
+        <div class="divider"><span>ou continue com</span></div>
+        <button type="button" id="btn-google-auth" class="btn btn-google btn-block">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.8s.2-2 .4-2.8L1.6 6.4C.6 8.1 0 10 0 12s.6 3.9 1.6 5.6l3.7-2.8z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/></svg>
+          Entrar com Google
+        </button>
+
+        <div class="quick-demo-box">
+          <small>Acesso rápido para testar imediatamente:</small>
+          <div class="quick-demo-btns">
+            <button type="button" class="btn btn-ghost btn-xs" data-quick-login="admin">Entrar como Admin (Dono)</button>
+            <button type="button" class="btn btn-ghost btn-xs" data-quick-login="dev">Entrar como Criador</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- FORM CADASTRO -->
+      <form id="form-register" class="auth-form hidden">
+        <label class="field">
+          <span>Nome de usuário exclusivo (3 a 20 caracteres)</span>
+          <input type="text" id="reg-username" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" placeholder="seu_usuario_unico" />
+          <small id="username-check-msg" class="field-hint">Letras, números e underline (_). Não pode ser repetido.</small>
+        </label>
+        <label class="field">
+          <span>E-mail</span>
+          <input type="email" id="reg-email" required autocomplete="email" placeholder="voce@exemplo.com" />
+        </label>
+        <label class="field">
+          <span>Senha segura (mínimo 8 caracteres)</span>
+          <input type="password" id="reg-password" required minlength="8" autocomplete="new-password" placeholder="Crie uma senha forte" />
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="reg-terms" required />
+          <span>Li e concordo com as <a href="#diretrizes" data-nav="guidelines" class="inline-link">Diretrizes e Regras</a>, <a href="#termos" data-nav="terms" class="inline-link">Termos de Uso</a> e <a href="#privacidade" data-nav="privacy" class="inline-link">Política de Privacidade (LGPD)</a>.</span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Criar Minha Conta</button>
+      </form>
+
+      <!-- FORM RECUPERAR SENHA -->
+      <form id="form-recover" class="auth-form hidden">
+        <p class="muted-text">Informe o e-mail cadastrado. Enviaremos um código seguro de redefinição com expiração de 15 minutos.</p>
+        <label class="field">
+          <span>E-mail cadastrado</span>
+          <input type="email" id="rec-email" required placeholder="voce@exemplo.com" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Enviar Link de Recuperação</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APLICAÇÃO PRINCIPAL -->
+  <div id="app-shell" class="app-shell">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#inicio" data-nav="home" class="brand-lockup" aria-label="TatuStore Início">
+          <div class="mascot-badge small" id="header-mascot"></div>
+          <span class="brand-name">Tatu<span class="accent-lime">Store</span></span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navegação principal">
+          <button type="button" class="nav-link active" data-nav="home">Início</button>
+          <button type="button" class="nav-link" data-nav="catalog">Catálogo</button>
+          <button type="button" class="nav-link" data-nav="library">Biblioteca</button>
+          <button type="button" class="nav-link" data-nav="publish">+ Publicar</button>
+          <button type="button" class="nav-link" data-nav="guidelines">Diretrizes</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="btn-notifications" aria-label="Notificações" data-nav="notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="notif-badge" class="badge-dot hidden">0</span>
+          </button>
+
+          <button type="button" class="icon-btn admin-only hidden" id="btn-admin-nav" data-nav="admin" title="Painel Administrativo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="hide-mobile">Admin</span>
+          </button>
+
+          <button type="button" class="user-pill" id="btn-account-menu" data-nav="account">
+            <span class="user-avatar-letter" id="topbar-avatar">T</span>
+            <span id="topbar-username" class="hide-mobile">@usuario</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- BANNER DE NOVIDADES / COMUNICADO GERAL -->
+    <div id="global-announcement" class="announcement-bar hidden">
+      <div class="container announcement-inner">
+        <span class="pill pill-orange">Novidade</span>
+        <p id="announcement-text"></p>
+        <button type="button" id="close-announcement" aria-label="Fechar aviso">&times;</button>
+      </div>
+    </div>
+
+    <!-- ÁREA DINÂMICA DE CONTEÚDO -->
+    <main id="main-view" class="main-content" tabindex="-1"></main>
+
+    <!-- NAVEGAÇÃO INFERIOR MOBILE -->
+    <nav class="mobile-bottom-nav" aria-label="Menu rápido mobile">
+      <button type="button" class="m-nav-item active" data-nav="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Início</span>
+      </button>
+      <button type="button" class="m-nav-item" data-nav="catalog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Explorar</span>
+      </button>
+      <button type="button" class="m-nav-item m-nav-publish" data-nav="publish">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>Publicar</span>
+      </button>
+      <button type="button" class="m-nav-item" data-nav="library">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span>Biblioteca</span>
+      </button>
+      <button type="button" class="m-nav-item" data-nav="account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Conta</span>
+      </button>
+    </nav>
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand-lockup">
+            <div class="mascot-badge small" id="footer-mascot"></div>
+            <span class="brand-name">Tatu<span class="accent-lime">Store</span></span>
+          </div>
+          <p class="muted-text mt-2">Plataforma independente brasileira para distribuição gratuita de Jogos e Projetos. Sem anúncios, sem taxas, feita pela comunidade.</p>
+        </div>
+        <div class="footer-links">
+          <strong>Plataforma</strong>
+          <a href="#catalogo" data-nav="catalog">Catálogo Completo</a>
+          <a href="#publicar" data-nav="publish">Publicar Trabalho</a>
+          <a href="#sobre" data-nav="about">Sobre a TatuStore</a>
+          <a href="#suporte" data-nav="support">Suporte Direto</a>
+        </div>
+        <div class="footer-links">
+          <strong>Segurança & Legal</strong>
+          <a href="#diretrizes" data-nav="guidelines">Diretrizes e Regras</a>
+          <a href="#termos" data-nav="terms">Termos de Uso</a>
+          <a href="#privacidade" data-nav="privacy">Privacidade (LGPD)</a>
+          <a href="#denuncias" data-nav="reports">Acompanhar Denúncia</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL SANDBOX DE EXECUÇÃO HTML5 -->
+  <div id="sandbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sandbox-title">
+    <div class="sandbox-window">
+      <div class="sandbox-header">
+        <div>
+          <span class="pill pill-lime">Sandbox Isolado</span>
+          <strong id="sandbox-title">Executando Projeto HTML</strong>
+        </div>
+        <div class="sandbox-controls">
+          <button type="button" id="btn-sandbox-fullscreen" class="btn btn-ghost btn-xs">Tela Cheia</button>
+          <button type="button" id="btn-close-sandbox" class="btn btn-danger btn-xs">Encerrar Jogo</button>
+        </div>
+      </div>
+      <div class="sandbox-frame-wrap">
+        <iframe
+          id="sandbox-iframe"
+          title="Área isolada de execução do jogo HTML"
+          sandbox="allow-scripts allow-pointer-lock"
+          referrerpolicy="no-referrer"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE DENÚNCIA -->
+  <div id="report-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="report-modal-title">Registrar Denúncia</h3>
+        <button type="button" class="icon-btn" id="close-report-modal" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-report" class="stack-form">
+        <input type="hidden" id="report-target-type" />
+        <input type="hidden" id="report-target-id" />
+        <label class="field">
+          <span>Motivo da denúncia</span>
+          <select id="report-category" required>
+            <option value="">Selecione o motivo...</option>
+            <option value="Violação de Diretrizes">Projeto ou conteúdo que viola as regras</option>
+            <option value="Plágio / Roubo">Conteúdo roubado ou plagiado</option>
+            <option value="Comentário Ofensivo">Comentário ofensivo ou assédio</option>
+            <option value="Discriminação">Racismo ou discriminação</option>
+            <option value="Link Suspeito / Encurtador">Links suspeitos ou encurtadores proibidos</option>
+            <option value="Fraude / Informações Falsas">Fraude ou informações falsas</option>
+            <option value="Problema de Segurança">Malware ou problema de segurança</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Explicação detalhada (obrigatório)</span>
+          <textarea id="report-explanation" rows="4" required minlength="15" placeholder="Descreva claramente o que aconteceu para nossa equipe analisar..."></textarea>
+        </label>
+        <label class="field">
+          <span>Link de evidência ou prova (opcional, sem encurtadores)</span>
+          <input type="url" id="report-evidence" placeholder="https://..." />
+        </label>
+        <button type="submit" class="btn btn-danger btn-block">Enviar Denúncia e Gerar Protocolo</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST DE FEEDBACK -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
