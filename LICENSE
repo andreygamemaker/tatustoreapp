@@ -1,42 +1,39 @@
-TATUSTORE PROPRIETARY LICENSE
+LICENÇA PROPRIETÁRIA — TATUSTORE
 
-Copyright (c) 2026 Andrey Santos.
-All rights reserved.
+Copyright © 2026 Andrey Santos. Todos os direitos reservados.
 
-1. OWNERSHIP
+A TatuStore é um projeto proprietário. A disponibilização pública de seu código-fonte não concede direitos de propriedade ou autorização para sua utilização, reprodução ou distribuição.
 
-The TatuStore source code, application, original design, visual identity, documentation and other original materials are protected by applicable copyright laws.
+1. Usos permitidos
 
-2. PERMITTED USE
+É permitido:
 
-Users are permitted to:
+- Consultar publicamente o código-fonte.
+- Estudar sua estrutura e funcionamento.
+- Compartilhar o link do repositório oficial.
 
-- View the publicly available source code.
-- Study the code for educational purposes.
-- Access the official TatuStore application through authorized distribution channels.
+2. Usos proibidos
 
-3. RESTRICTIONS
+Sem autorização prévia e expressa do titular dos direitos, é proibido:
 
-Without prior written permission from the copyright holder, you may not:
+- Copiar ou reproduzir o código-fonte, integral ou parcialmente.
+- Modificar, adaptar ou criar versões derivadas.
+- Redistribuir, publicar ou disponibilizar cópias do projeto.
+- Comercializar o código, o aplicativo ou versões derivadas.
+- Utilizar a identidade visual, o nome ou a marca TatuStore em projetos não autorizados.
 
-- Copy or redistribute the source code.
-- Modify, adapt or create derivative versions of the software.
-- Publish modified or copied versions.
-- Sell, sublicense or commercially distribute copies or derivatives.
-- Use the TatuStore name, logo or branding to represent an unofficial version.
+3. Propriedade intelectual
 
-4. NO ADDITIONAL RIGHTS
+O código-fonte, a identidade visual, os elementos gráficos, a documentação e os demais materiais originais da TatuStore permanecem protegidos pelas leis aplicáveis de direitos autorais e propriedade intelectual.
 
-Public availability of the repository does not grant ownership or any additional rights over the software.
+4. Autorizações especiais
 
-5. PERMISSION REQUESTS
+Qualquer utilização não prevista nesta licença depende de autorização prévia e expressa do titular dos direitos.
 
-Requests for exceptions or additional permissions must be submitted to the copyright holder and approved in writing.
+5. Disposições finais
 
-6. DISCLAIMER
+A disponibilização do repositório para consulta pública não representa concessão de licença de uso, transferência de propriedade ou renúncia aos direitos autorais.
 
-The software is provided "AS IS", without warranties of any kind, to the maximum extent permitted by applicable law.
+O projeto é disponibilizado no estado em que se encontra, sem garantias de qualquer natureza, nos limites permitidos pela legislação aplicável.
 
-All rights not expressly granted are reserved.
-
-END OF LICENSE
+Todos os direitos não expressamente concedidos são reservados.
